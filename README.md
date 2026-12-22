@@ -112,7 +112,8 @@ becomes `FAILED`, with the cause in `last_error`. A `FAILED` event blocks the la
 events of its aggregate, and no others, until someone resolves it.
 
 A Kafka outage uses up attempts too. With the defaults, an event becomes `FAILED`
-after about 30 minutes of continuous failure.
+after about 30 minutes of continuous failure. That is the sum of the delays; time
+spent waiting for sends to time out comes on top.
 
 Find the failed events:
 

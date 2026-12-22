@@ -189,6 +189,23 @@ class OutboxPublishingServiceTests {
   }
 
   @Test
+  void storesBackoffOfCurrentFailure() {
+    long id = insertEvent("order-1");
+    jdbcClient.sql("update outbox_event set attempts = 2 where id = :id").param("id", id).update();
+    failSendsOf("order-1");
+    var expectedBackoff = outboxProperties.initialBackoff().multipliedBy(4);
+
+    var timeBeforePoll = readDatabaseTime();
+    outboxPublishingService.publishDueEvents();
+    var timeAfterPoll = readDatabaseTime();
+
+    var event = findEvent(id);
+    assertThat(event.attempts()).isEqualTo(3);
+    assertThat(event.nextAttemptAt())
+        .isBetween(timeBeforePoll.plus(expectedBackoff), timeAfterPoll.plus(expectedBackoff));
+  }
+
+  @Test
   void realSendFailureDoesNotLogPayload(CapturedOutput output) {
     var oversizedPayload = "{\"secret\": \"hidden-value\", \"filler\": \"" + "x".repeat(1_100_000) + "\"}";
     long id = insertEvent("order-1", "OrderPlaced", oversizedPayload);

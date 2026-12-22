@@ -13,3 +13,5 @@ create table outbox_event (
 );
 
 create index outbox_event_unpublished_idx on outbox_event (aggregate_id, id) where status <> 'PUBLISHED';
+
+create index outbox_event_pending_idx on outbox_event (id) where status = 'PENDING';
