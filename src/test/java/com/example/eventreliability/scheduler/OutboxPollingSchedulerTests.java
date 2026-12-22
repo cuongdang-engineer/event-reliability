@@ -1,6 +1,6 @@
-package com.example.replaypublisher.scheduler;
+package com.example.eventreliability.scheduler;
 
-import com.example.replaypublisher.service.OutboxPublishingService;
+import com.example.eventreliability.service.OutboxPublishingService;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;

@@ -1,4 +1,4 @@
-# replay-publisher
+# event-reliability
 
 Polls a Postgres outbox table and publishes its events to one Kafka topic. The
 service creates the table with a Flyway migration. Several instances can poll the
@@ -28,12 +28,12 @@ Environment variables:
 
 | Variable | Default |
 | --- | --- |
-| `DB_URL` | `jdbc:postgresql://localhost:5432/replay_publisher` |
+| `DB_URL` | `jdbc:postgresql://localhost:5432/event_reliability` |
 | `DB_USER` | empty |
 | `DB_PASSWORD` | empty |
 | `KAFKA_BOOTSTRAP_SERVERS` | `localhost:9092` |
 
-Properties in `application.yaml`, with the prefix `replay-publisher.outbox`. An
+Properties in `application.yaml`, with the prefix `event-reliability.outbox`. An
 invalid value stops the service at startup.
 
 | Property | Default | Meaning | Allowed values |

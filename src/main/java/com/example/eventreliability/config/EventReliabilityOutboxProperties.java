@@ -1,12 +1,12 @@
-package com.example.replaypublisher.config;
+package com.example.eventreliability.config;
 
 import java.time.Duration;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 
-@ConfigurationProperties("replay-publisher.outbox")
-public record ReplayPublisherOutboxProperties(
+@ConfigurationProperties("event-reliability.outbox")
+public record EventReliabilityOutboxProperties(
     @DefaultValue("outbox-events") String topic,
     @DefaultValue("1s") Duration pollInterval,
     @DefaultValue("50") int batchSize,
@@ -14,7 +14,7 @@ public record ReplayPublisherOutboxProperties(
     @DefaultValue("5s") Duration initialBackoff,
     @DefaultValue("10m") Duration maxBackoff) {
 
-  public ReplayPublisherOutboxProperties {
+  public EventReliabilityOutboxProperties {
     requireValid(!topic.isBlank(), "topic", "must not be blank");
     requireValid(pollInterval.isPositive(), "poll-interval", "must be positive");
     requireValid(batchSize >= 1, "batch-size", "must be at least 1");
@@ -25,7 +25,7 @@ public record ReplayPublisherOutboxProperties(
 
   private static void requireValid(boolean valid, String property, String rule) {
     if (!valid) {
-      throw new IllegalArgumentException("replay-publisher.outbox." + property + " " + rule);
+      throw new IllegalArgumentException("event-reliability.outbox." + property + " " + rule);
     }
   }
 

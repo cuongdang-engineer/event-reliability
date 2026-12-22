@@ -1,6 +1,6 @@
-package com.example.replaypublisher;
+package com.example.eventreliability;
 
-import com.example.replaypublisher.config.ReplayPublisherOutboxProperties;
+import com.example.eventreliability.config.EventReliabilityOutboxProperties;
 
 import org.apache.kafka.clients.admin.NewTopic;
 import org.springframework.boot.test.context.TestConfiguration;
@@ -26,13 +26,13 @@ public class TestcontainersConfiguration {
   }
 
   @Bean
-  NewTopic outboxTopic(ReplayPublisherOutboxProperties outboxProperties) {
+  NewTopic outboxTopic(EventReliabilityOutboxProperties outboxProperties) {
     return new NewTopic(outboxProperties.topic(), 3, (short) 1);
   }
 
   @Bean
   OutboxTopicReader outboxTopicReader(
-      ConsumerFactory<String, String> consumerFactory, ReplayPublisherOutboxProperties outboxProperties) {
+      ConsumerFactory<String, String> consumerFactory, EventReliabilityOutboxProperties outboxProperties) {
     return new OutboxTopicReader(consumerFactory, outboxProperties.topic());
   }
 

@@ -1,4 +1,4 @@
-package com.example.replaypublisher.service;
+package com.example.eventreliability.service;
 
 import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
@@ -14,10 +14,10 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
 
-import com.example.replaypublisher.OutboxTopicReader;
-import com.example.replaypublisher.TestcontainersConfiguration;
-import com.example.replaypublisher.config.ReplayPublisherOutboxProperties;
-import com.example.replaypublisher.scheduler.OutboxPollingScheduler;
+import com.example.eventreliability.OutboxTopicReader;
+import com.example.eventreliability.TestcontainersConfiguration;
+import com.example.eventreliability.config.EventReliabilityOutboxProperties;
+import com.example.eventreliability.scheduler.OutboxPollingScheduler;
 
 import javax.sql.DataSource;
 
@@ -76,7 +76,7 @@ class OutboxPublishingServiceTests {
   private OutboxPublishingService outboxPublishingService;
 
   @Autowired
-  private ReplayPublisherOutboxProperties outboxProperties;
+  private EventReliabilityOutboxProperties outboxProperties;
 
   @Autowired
   private JdbcClient jdbcClient;

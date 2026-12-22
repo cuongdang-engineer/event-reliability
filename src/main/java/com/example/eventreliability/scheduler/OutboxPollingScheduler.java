@@ -1,6 +1,6 @@
-package com.example.replaypublisher.scheduler;
+package com.example.eventreliability.scheduler;
 
-import com.example.replaypublisher.service.OutboxPublishingService;
+import com.example.eventreliability.service.OutboxPublishingService;
 
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -14,7 +14,7 @@ public class OutboxPollingScheduler {
     this.outboxPublishingService = outboxPublishingService;
   }
 
-  @Scheduled(fixedDelayString = "${replay-publisher.outbox.poll-interval}")
+  @Scheduled(fixedDelayString = "${event-reliability.outbox.poll-interval}")
   public void pollUntilNothingIsClaimed() {
     int claimedEvents;
     do {

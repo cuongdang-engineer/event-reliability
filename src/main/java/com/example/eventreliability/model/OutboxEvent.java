@@ -1,4 +1,4 @@
-package com.example.replaypublisher.model;
+package com.example.eventreliability.model;
 
 import java.util.UUID;
 

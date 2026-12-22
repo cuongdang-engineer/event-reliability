@@ -1,8 +1,8 @@
 spring:
   application:
-    name: replay-publisher
+    name: event-reliability
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/replay_publisher}
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/event_reliability}
     username: ${DB_USER:}
     password: ${DB_PASSWORD:}
   kafka:
@@ -13,7 +13,7 @@ spring:
         request.timeout.ms: 10000
         delivery.timeout.ms: 20000
 
-replay-publisher:
+event-reliability:
   outbox:
     topic: outbox-events
     poll-interval: 1s

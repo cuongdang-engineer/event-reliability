@@ -1,8 +1,8 @@
-package com.example.replaypublisher.service;
+package com.example.eventreliability.service;
 
 import java.time.Duration;
 
-import com.example.replaypublisher.config.ReplayPublisherOutboxProperties;
+import com.example.eventreliability.config.EventReliabilityOutboxProperties;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -40,7 +40,7 @@ class RetryBackoffCalculatorTests {
   }
 
   private RetryBackoffCalculator buildCalculator(Duration initialBackoff, Duration maxBackoff) {
-    return new RetryBackoffCalculator(new ReplayPublisherOutboxProperties(
+    return new RetryBackoffCalculator(new EventReliabilityOutboxProperties(
         "outbox-events", Duration.ofSeconds(1), 50, 10, initialBackoff, maxBackoff));
   }
 

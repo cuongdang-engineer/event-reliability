@@ -1,4 +1,4 @@
-package com.example.replaypublisher.config;
+package com.example.eventreliability.config;
 
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -8,8 +8,8 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 
 @Configuration(proxyBeanMethods = false)
 @EnableScheduling
-@EnableConfigurationProperties(ReplayPublisherOutboxProperties.class)
-public class ReplayPublisherConfig {
+@EnableConfigurationProperties(EventReliabilityOutboxProperties.class)
+public class EventReliabilityConfig {
 
   @Bean
   ProducerListener<Object, Object> silentProducerListener() {

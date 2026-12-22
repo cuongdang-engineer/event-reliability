@@ -1,8 +1,8 @@
-package com.example.replaypublisher.service;
+package com.example.eventreliability.service;
 
 import java.time.Duration;
 
-import com.example.replaypublisher.config.ReplayPublisherOutboxProperties;
+import com.example.eventreliability.config.EventReliabilityOutboxProperties;
 
 import org.springframework.stereotype.Component;
 
@@ -12,7 +12,7 @@ public class RetryBackoffCalculator {
   private final Duration initialBackoff;
   private final Duration maxBackoff;
 
-  public RetryBackoffCalculator(ReplayPublisherOutboxProperties outboxProperties) {
+  public RetryBackoffCalculator(EventReliabilityOutboxProperties outboxProperties) {
     this.initialBackoff = outboxProperties.initialBackoff();
     this.maxBackoff = outboxProperties.maxBackoff();
   }

@@ -1,4 +1,4 @@
-package com.example.replaypublisher;
+package com.example.eventreliability;
 
 import java.time.Duration;
 import java.util.ArrayList;

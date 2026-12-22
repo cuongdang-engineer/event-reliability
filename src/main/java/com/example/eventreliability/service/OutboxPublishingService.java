@@ -1,13 +1,13 @@
-package com.example.replaypublisher.service;
+package com.example.eventreliability.service;
 
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 
-import com.example.replaypublisher.config.ReplayPublisherOutboxProperties;
-import com.example.replaypublisher.model.OutboxEvent;
-import com.example.replaypublisher.repository.OutboxEventRepository;
+import com.example.eventreliability.config.EventReliabilityOutboxProperties;
+import com.example.eventreliability.model.OutboxEvent;
+import com.example.eventreliability.repository.OutboxEventRepository;
 
 import org.apache.kafka.clients.producer.ProducerRecord;
 import org.slf4j.Logger;
@@ -29,13 +29,13 @@ public class OutboxPublishingService {
   private final OutboxEventRepository outboxEventRepository;
   private final KafkaTemplate<String, String> kafkaTemplate;
   private final RetryBackoffCalculator retryBackoffCalculator;
-  private final ReplayPublisherOutboxProperties outboxProperties;
+  private final EventReliabilityOutboxProperties outboxProperties;
 
   public OutboxPublishingService(
       OutboxEventRepository outboxEventRepository,
       KafkaTemplate<String, String> kafkaTemplate,
       RetryBackoffCalculator retryBackoffCalculator,
-      ReplayPublisherOutboxProperties outboxProperties) {
+      EventReliabilityOutboxProperties outboxProperties) {
     this.outboxEventRepository = outboxEventRepository;
     this.kafkaTemplate = kafkaTemplate;
     this.retryBackoffCalculator = retryBackoffCalculator;

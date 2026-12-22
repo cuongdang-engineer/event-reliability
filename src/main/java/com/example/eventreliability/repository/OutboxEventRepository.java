@@ -1,9 +1,9 @@
-package com.example.replaypublisher.repository;
+package com.example.eventreliability.repository;
 
 import java.time.Duration;
 import java.util.List;
 
-import com.example.replaypublisher.model.OutboxEvent;
+import com.example.eventreliability.model.OutboxEvent;
 
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;

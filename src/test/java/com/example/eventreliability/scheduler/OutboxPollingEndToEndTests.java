@@ -1,10 +1,10 @@
-package com.example.replaypublisher.scheduler;
+package com.example.eventreliability.scheduler;
 
 import java.time.Duration;
 import java.util.ArrayList;
 
-import com.example.replaypublisher.OutboxTopicReader;
-import com.example.replaypublisher.TestcontainersConfiguration;
+import com.example.eventreliability.OutboxTopicReader;
+import com.example.eventreliability.TestcontainersConfiguration;
 
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.junit.jupiter.api.Test;

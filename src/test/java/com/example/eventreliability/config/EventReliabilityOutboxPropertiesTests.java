@@ -1,4 +1,4 @@
-package com.example.replaypublisher.config;
+package com.example.eventreliability.config;
 
 import java.time.Duration;
 import java.util.Map;
@@ -12,13 +12,13 @@ import org.springframework.boot.context.properties.source.MapConfigurationProper
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-class ReplayPublisherOutboxPropertiesTests {
+class EventReliabilityOutboxPropertiesTests {
 
   @Test
   void bindsDefaults() {
     var outboxProperties = bindProperties(Map.of());
 
-    assertThat(outboxProperties).isEqualTo(new ReplayPublisherOutboxProperties(
+    assertThat(outboxProperties).isEqualTo(new EventReliabilityOutboxProperties(
         "outbox-events", Duration.ofSeconds(1), 50, 10, Duration.ofSeconds(5), Duration.ofMinutes(10)));
   }
 
@@ -35,15 +35,15 @@ class ReplayPublisherOutboxPropertiesTests {
       "max-backoff, 4s"
   })
   void rejectsInvalidValue(String property, String value) {
-    assertThatThrownBy(() -> bindProperties(Map.of("replay-publisher.outbox." + property, value)))
+    assertThatThrownBy(() -> bindProperties(Map.of("event-reliability.outbox." + property, value)))
         .rootCause()
         .isInstanceOf(IllegalArgumentException.class)
-        .hasMessageStartingWith("replay-publisher.outbox." + property + " ");
+        .hasMessageStartingWith("event-reliability.outbox." + property + " ");
   }
 
-  private ReplayPublisherOutboxProperties bindProperties(Map<String, String> values) {
+  private EventReliabilityOutboxProperties bindProperties(Map<String, String> values) {
     var binder = new Binder(new MapConfigurationPropertySource(values));
-    return binder.bindOrCreate("replay-publisher.outbox", ReplayPublisherOutboxProperties.class);
+    return binder.bindOrCreate("event-reliability.outbox", EventReliabilityOutboxProperties.class);
   }
 
 }
