@@ -18,6 +18,14 @@ topic does, because a dead-lettered record carries extra headers. For example,
 give it a higher `max.message.bytes`. It may have a different number of
 partitions. Until a dead-letter send succeeds, the partition of that record waits.
 
+The service's own producer also limits the size of a dead-letter record:
+`inbox/src/main/resources/application.yaml` sets
+`spring.kafka.producer.properties.max.request.size` to `2097152` (2 MB). An
+unusable record near or above that size, counting its key, value and headers,
+can never be dead-lettered, whatever the `.DLT` topic accepts, so its partition
+waits. If the source topic accepts records that large, raise this setting as well
+as the `.DLT` topic's limit.
+
 The service creates the table with a Flyway migration, so the database must be
 reachable at startup.
 

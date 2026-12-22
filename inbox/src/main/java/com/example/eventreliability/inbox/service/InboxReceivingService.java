@@ -7,7 +7,6 @@ import java.util.Set;
 import com.example.eventreliability.inbox.repository.InboxEventRepository;
 
 import org.apache.kafka.clients.consumer.ConsumerRecord;
-import org.apache.kafka.common.header.Header;
 import org.springframework.core.NestedExceptionUtils;
 import org.springframework.stereotype.Service;
 
@@ -39,7 +38,7 @@ public class InboxReceivingService {
   }
 
   private String readRequiredHeader(ConsumerRecord<byte[], byte[]> record, String name) {
-    Header header = record.headers().lastHeader(name);
+    var header = record.headers().lastHeader(name);
     var value = header == null ? null : header.value();
     return decodeRequired(value, name + " header");
   }
