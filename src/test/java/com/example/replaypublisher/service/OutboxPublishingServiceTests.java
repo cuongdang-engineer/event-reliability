@@ -17,6 +17,7 @@ import java.util.stream.Collectors;
 import com.example.replaypublisher.OutboxTopicReader;
 import com.example.replaypublisher.TestcontainersConfiguration;
 import com.example.replaypublisher.config.ReplayPublisherOutboxProperties;
+import com.example.replaypublisher.scheduler.OutboxPollingScheduler;
 
 import javax.sql.DataSource;
 
@@ -39,6 +40,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.kafka.KafkaException;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -87,6 +89,9 @@ class OutboxPublishingServiceTests {
 
   @Autowired
   private KafkaTemplate<String, String> kafkaTemplate;
+
+  @MockitoBean
+  private OutboxPollingScheduler outboxPollingScheduler;
 
   @BeforeEach
   void startWithEmptyOutbox() {
